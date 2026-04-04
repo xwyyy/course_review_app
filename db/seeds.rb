@@ -8,7 +8,7 @@ Student.destroy_all
 students = Student.create!([
   { name: "Olivia", email: "olivia@test.com", password: "123456" },
   { name: "Mike", email: "mike@test.com", password: "123456" },
-  { name: "Peter", email: "peter@test.com", password: "123456" }
+  { name: "Peter", email: "peter@test.com", password: "123456" },
   { name: "John", email: "john@test.com", password: "123456" }
 ])
 
