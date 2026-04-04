@@ -1,0 +1,11 @@
+<h1>All Teachers</h1>
+
+<ul class="card-list">
+  <% @teachers.each do |teacher| %>
+    <li class="card">
+      <h3>
+        <%= link_to teacher.name, teacher_path(teacher) %>
+      </h3>
+    </li>
+  <% end %>
+</ul>

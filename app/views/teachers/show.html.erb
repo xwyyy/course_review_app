@@ -1,0 +1,22 @@
+<h1><%= @teacher.name %></h1>
+
+<h2>Profile</h2>
+
+<% if @teacher.teacher_profile %>
+  <p>Gender: <%= @teacher.teacher_profile.gender %></p>
+  <p>Age: <%= @teacher.teacher_profile.age %></p>
+<% else %>
+  <p class="hint">No profile available</p>
+<% end %>
+
+<hr>
+
+<h2>Courses</h2>
+
+<ul class="teacher-courses">
+  <% @teacher.courses.each do |course| %>
+    <li>
+      <%= link_to course.title, course_path(course) %>
+    </li>
+  <% end %>
+</ul>

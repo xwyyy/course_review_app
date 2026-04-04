@@ -1,0 +1,13 @@
+<h1>All Courses</h1>
+
+<ul class="card-list">
+  <% @courses.each do |course| %>
+    <li class="card">
+      <h3>
+        <%= link_to course.title, course_path(course) %>
+      </h3>
+      <p><%= course.description %></p>
+      <p class="meta">Teacher: <%= course.teacher.name %></p>
+    </li>
+  <% end %>
+</ul>

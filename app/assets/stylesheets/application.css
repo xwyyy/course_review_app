@@ -1,0 +1,392 @@
+/*
+ * Course Review App — global styles (Propshaft manifest)
+ */
+
+:root {
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-text: #1a1d26;
+  --color-text-muted: #5c6370;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-border: #e2e6ef;
+  --color-notice-bg: #ecfdf5;
+  --color-notice-text: #047857;
+  --color-alert-bg: #fef2f2;
+  --color-alert-text: #b91c1c;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --radius: 10px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --space-xs: 0.35rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --content-max: 42rem;
+  --wide-max: 52rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ——— Layout ——— */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-nav__primary,
+.site-nav__user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.site-nav__user {
+  margin-left: auto;
+}
+
+.site-nav__greeting {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.site-nav form.button_to {
+  display: inline;
+  margin: 0;
+}
+
+.site-nav a,
+.site-nav form.button_to button {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav form.button_to button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.site-nav a:hover,
+.site-nav form.button_to button:hover {
+  text-decoration: underline;
+}
+
+.site-nav form.button_to button:hover {
+  color: var(--color-accent-hover);
+}
+
+.site-nav__sep {
+  color: var(--color-border);
+  user-select: none;
+}
+
+.flash-messages {
+  max-width: var(--wide-max);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) 0;
+}
+
+.flash {
+  margin: 0 0 var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.flash--notice {
+  background: var(--color-notice-bg);
+  color: var(--color-notice-text);
+  border-color: #a7f3d0;
+}
+
+.flash--alert {
+  background: var(--color-alert-bg);
+  color: var(--color-alert-text);
+  border-color: #fecaca;
+}
+
+.site-main {
+  max-width: var(--wide-max);
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+/* ——— Typography ——— */
+
+.site-main h1 {
+  margin: 0 0 var(--space-md);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.site-main h2 {
+  margin: var(--space-lg) 0 var(--space-sm);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.site-main h2:first-of-type {
+  margin-top: 0;
+}
+
+.site-main h3 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.site-main p {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.site-main p:last-child {
+  margin-bottom: 0;
+}
+
+.site-main hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-lg) 0;
+}
+
+/* ——— Cards & lists ——— */
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card h3 a {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.card h3 a:hover {
+  color: var(--color-accent);
+}
+
+.card .meta {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.review-card strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.review-card .rating {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* ——— Actions ——— */
+
+.actions {
+  margin-top: var(--space-md);
+}
+
+.actions a {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.actions a:hover {
+  background: var(--color-accent-hover);
+  color: #fff;
+}
+
+.hint {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.enroll-prompt {
+  margin-top: var(--space-md);
+}
+
+.enroll-prompt .hint {
+  margin-bottom: var(--space-sm);
+}
+
+form.button_to {
+  display: inline-block;
+  margin: 0;
+}
+
+.btn-primary {
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+/* ——— Forms ——— */
+
+.form-stack {
+  max-width: var(--content-max);
+  margin-top: var(--space-md);
+}
+
+.form-stack > div,
+.form-row {
+  margin-bottom: var(--space-md);
+}
+
+.form-stack label,
+.form-row label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-text);
+}
+
+.form-stack input[type="text"],
+.form-stack input[type="email"],
+.form-stack input[type="password"],
+.form-stack input[type="number"],
+.form-stack textarea,
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="password"],
+.form-row input[type="number"],
+.form-row textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-stack input:focus,
+.form-stack textarea:focus,
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.form-stack textarea,
+.form-row textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-stack input[type="submit"],
+.form-stack button[type="submit"],
+.form-row input[type="submit"] {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-stack input[type="submit"]:hover,
+.form-stack button[type="submit"]:hover,
+.form-row input[type="submit"]:hover {
+  background: var(--color-accent-hover);
+}
+
+.teacher-courses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.teacher-courses li {
+  margin-bottom: var(--space-sm);
+}
+
+.teacher-courses a {
+  font-weight: 500;
+}

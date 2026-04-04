@@ -1,0 +1,25 @@
+<h1><%= @course.title %></h1>
+
+<p><%= @course.description %></p>
+<p class="meta">Teacher: <%= @course.teacher.name %></p>
+
+<hr>
+
+<h2>Reviews</h2>
+
+<ul class="card-list">
+  <%= render @course.reviews %>
+</ul>
+
+<hr>
+
+<% if current_student && current_student.courses.include?(@course) %>
+  <p class="actions"><%= link_to "Add Review", new_course_review_path(@course) %></p>
+<% elsif current_student %>
+  <div class="enroll-prompt">
+    <p class="hint">You must enroll to review this course.</p>
+    <%= button_to "Enroll in this course", course_enrollments_path(@course), class: "btn-primary" %>
+  </div>
+<% else %>
+  <p class="hint">Please login to review.</p>
+<% end %>
