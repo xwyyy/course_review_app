@@ -1,11 +1,10 @@
 class ApplicationController < ActionController::Base
-  helper_method :current_student
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
-  def current_student
-    @current_student ||= Student.find(session[:student_id]) if session[:student_id]
-  end
+  protected
 
-  def require_login
-    redirect_to login_path, alert: "Please log in" unless current_student
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
   end
 end

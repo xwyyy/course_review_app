@@ -1,5 +1,5 @@
 class EnrollmentsController < ApplicationController
-  before_action :require_login
+  before_action :authenticate_student!
 
   def create
     course = Course.find(params[:course_id])

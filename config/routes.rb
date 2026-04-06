@@ -1,20 +1,21 @@
-# config/routes.rb
 Rails.application.routes.draw do
+  # devise
+  devise_for :students
 
   root "courses#index"
-
-  get "/signup", to: "students#new"
-  post "/signup", to: "students#create"
-
-  get "/login", to: "sessions#new"
-  post "/login", to: "sessions#create"
-  delete "/logout", to: "sessions#destroy"
 
   resources :courses, only: [:index, :show] do
     resources :reviews, only: [:new, :create]
     resources :enrollments, only: [:create]
   end
-  resources :teachers, only: [:index, :show]
-  resources :students, only: [:new, :create]
 
+  resources :teachers, only: [:index, :show]
+
+  namespace :api do
+    post 'sign_up' => 'students#sign_up'
+    post 'login'   => 'students#login'
+    get 'courses'  => 'courses#index'
+    get 'courses/:id' => 'courses#show'
+    delete 'reviews/:id' => 'reviews#destroy'
+  end
 end

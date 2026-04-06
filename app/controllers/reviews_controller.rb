@@ -1,5 +1,5 @@
 class ReviewsController < ApplicationController
-  before_action :require_login
+  before_action :authenticate_student!
   before_action :set_course
   before_action :check_enrollment
 
